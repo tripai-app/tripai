@@ -457,7 +457,7 @@ export default function Hero({ onStartPlanning, onPlanDestination, onSurpriseTri
               { emoji: '✍️', num: '01', title: 'Eingabe', desc: 'Ziel, Budget & Dauer' },
               { emoji: '🤖', num: '02', title: 'TripAI plant', desc: 'Kompletter Plan in Sekunden' },
               { emoji: '✈️', num: '03', title: 'Losreisen', desc: 'Buchen & genießen' },
-            ].map((s, i) => (
+            ].map((s) => (
               <div key={s.num} style={{ textAlign: 'center', padding: '0 20px' }}>
                 <div style={{ width: 50, height: 50, borderRadius: '50%', background: '#1e3a8a', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, margin: '0 auto 20px', position: 'relative', zIndex: 1 }}>{s.emoji}</div>
                 <div style={{ color: '#60a5fa', fontSize: 11, fontWeight: 700, letterSpacing: '1px', marginBottom: 8 }}>{s.num}</div>

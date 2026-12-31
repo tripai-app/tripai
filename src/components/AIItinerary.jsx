@@ -311,14 +311,14 @@ function WeatherAndMap({ destination, travelDate }) {
             {weatherLabel && <div style={{ fontSize: 10, color: '#94a3b8', fontWeight: 600, background: '#f8fafc', borderRadius: 6, padding: '2px 7px' }}>{weatherLabel}</div>}
           </div>
           {/* Tages-Übersicht */}
-          <div style={{ display: 'flex', gap: 6, justifyContent: 'space-between', marginBottom: 14 }}>
+          <div style={{ display: 'flex', gap: 3, justifyContent: 'space-between', marginBottom: 14 }}>
             {weather.time?.slice(0, 7).map((date, i) => {
               const d = new Date(date + 'T12:00:00');
               const isToday = date === new Date().toISOString().split('T')[0];
               const travelMatch = travelDate && date === travelDate;
               return (
                 <div key={i} style={{
-                  flex: 1, textAlign: 'center', padding: '8px 4px', borderRadius: 12,
+                  flex: '1 1 0', minWidth: 0, textAlign: 'center', padding: '8px 1px', borderRadius: 10,
                   background: travelMatch ? 'linear-gradient(135deg,#eff6ff,#dbeafe)' : isToday ? '#f0fdf4' : '#f8fafc',
                   border: travelMatch ? '1.5px solid #93c5fd' : isToday ? '1.5px solid #86efac' : '1px solid #f1f5f9',
                 }}>

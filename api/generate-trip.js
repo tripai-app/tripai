@@ -166,7 +166,6 @@ export default async function handler(req) {
   // Richtwerte: Abflugstadt → Zielregion → Preisrange
   const flightPriceHint = (() => {
     const dest = (destination || '').toLowerCase();
-    const dep = (departureCity || '').toLowerCase();
     // Fernreisen (Asien, Amerika, Australien, Afrika)
     const isFern = /japan|tokio|kyoto|bangkok|chiang mai|hanoi|singapur|bali|seoul|peking|shanghai|vietnam|new york|miami|los angeles|chicago|toronto|montreal|havanna|mexiko|buenos aires|sao paulo|kapstadt|nairobi|sydney|australien|dubai|doha/.test(dest);
     // Mittlere Distanz (Kanarische Inseln, Naher Osten, Nordafrika, Osteuropa)
@@ -228,7 +227,7 @@ Folgetage einer längeren Reise. Tage ${splitStartDay}–${effectiveDays - 1} = 
 Ziel: ${destinationStr} | ${effectiveDays} Tage | ${persons} Personen | Budget: ${budget}€ | ${hotelLabel}${departureCity ? `\nAbflugstadt: ${departureCity}` : ''}${travelDate ? `\nReisedatum: ${travelDate} (Saison & Wetter beachten)` : ''}${interestsList ? `\nInteressen: ${interestsList}` : ''}${wishes ? `\nWünsche: ${wishes}` : ''}${reiseTypPart}${gruppenPart}${essenPart}${aktivitaetsPart}${childrenPromptPart}${routePromptPart}
 ${flightPriceHint}${totalDays && totalDays > effectiveDays ? `\nHINWEIS: Teil 1 einer ${totalDays}-Tage-Reise — Tag ${effectiveDays} ist KEIN Abreisetag, normales Programm!` : ''}
 
-→ Exakt ${effectiveDays} Tage | Min. 2 Hotels | Min. 2 Flüge | photoSpots pro Tag`;
+→ Exakt ${effectiveDays} Tage | Min. 2 Hotels | Min. 2 Flüge | photoSpots pro Tag${includeTiktok ? '' : '\ntiktokSpots: leeres Array [] ausgeben.'}${includeHiddenGems ? '' : '\nhiddenGems: leeres Array [] ausgeben, hiddenGem pro Tag weglassen.'}`;
   }
 
   // Anthropic mit stream:true aufrufen (Prompt Caching via anthropic-beta Header)

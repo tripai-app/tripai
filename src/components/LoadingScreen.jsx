@@ -27,7 +27,6 @@ const DEST_FACTS = {
   'luzern':       '🦁 Das Löwendenkmal in Luzern nannte Mark Twain „das traurigste Stück Stein der Welt".',
   'chiang mai':   '🐘 Chiang Mai hat mehr Elefantensanktionarien als jede andere Stadt der Welt.',
   'hanoi':        '🍜 Hanoi ist bekannt als Heimat des Pho — die Suppe wird hier täglich von 40.000+ Straßenküchen serviert.',
-  'dubai':        '🏗️ Burj Khalifa ist mit 828m so hoch, dass man vom 163. Stock aus doppelt in den Sonnenuntergang schauen kann.',
   'istanbul':     '🌉 Istanbul liegt auf zwei Kontinenten gleichzeitig — Europa und Asien.',
   'athen':        '🏛️ Die Akropolis ist 2.500 Jahre alt und war nie ohne menschliche Besiedlung.',
   'rom':          '🪙 In den Trevi-Brunnen werden jährlich über 1,5 Millionen Euro geworfen — alles geht an die Caritas.',

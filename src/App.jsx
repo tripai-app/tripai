@@ -267,7 +267,7 @@ export default function App() {
     const callApi = async (body, onChunk) => {
       try {
         return await callApiOnce(body, onChunk);
-      } catch (firstErr) {
+      } catch {
         setLoadingMsg('🔄 Kurzer Fehler — automatischer Neuversuch…');
         await new Promise(r => setTimeout(r, 2000));
         setLoadingMsg('');

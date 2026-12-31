@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import useIsMobile from '../hooks/useIsMobile';
-import { getUser, signOut, loadFavoritesFromCloud } from '../utils/auth';
+import { getUser, loadFavoritesFromCloud } from '../utils/auth';
 import AuthModal from './AuthModal';
 
 // ── Reiseziele Vergleich ──────────────────────────────────────────────────────
@@ -128,18 +129,17 @@ function getAutoTags(fav) {
 }
 
 function FavoritesMenu({ onClose, onNavigate, onOpenPlan }) {
-  const [favs, setFavs] = useState([]);
+  const [favs, setFavs] = useState(() => { try { return JSON.parse(localStorage.getItem('tripai_favorites') || '[]'); } catch { return []; } });
   const [activeTag, setActiveTag] = useState(null);
   const [showCompare, setShowCompare] = useState(false);
   const ref = useRef(null);
+  const showCompareRef = useRef(false);
+  useEffect(() => { showCompareRef.current = showCompare; }, [showCompare]);
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    try {
-      setFavs(JSON.parse(localStorage.getItem('tripai_favorites') || '[]'));
-    } catch { setFavs([]); }
-
     const handleClick = (e) => {
+      if (showCompareRef.current) return;
       if (ref.current && !ref.current.contains(e.target)) onClose();
     };
     document.addEventListener('mousedown', handleClick);
@@ -270,16 +270,16 @@ function FavoritesMenu({ onClose, onNavigate, onOpenPlan }) {
       </div>
 
       {/* Compare Modal */}
-      {showCompare && <CompareModal favs={favs} onClose={() => setShowCompare(false)} />}
+      {showCompare && createPortal(<CompareModal favs={favs} onClose={() => setShowCompare(false)} />, document.body)}
     </div>
   );
 
   // Mobile: Fullscreen-Overlay mit Backdrop
   if (isMobile) {
-    return (
+    return createPortal(
       <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 300, display: 'flex', alignItems: 'flex-end' }}>
         {menuContent}
-      </div>
+      </div>, document.body
     );
   }
 
@@ -382,7 +382,7 @@ export default function Navbar({ page, onNavigate, darkMode, onToggleDark, onOpe
         </div>
 
         {showFavs && <FavoritesMenu onClose={() => setShowFavs(false)} onNavigate={onNavigate} onOpenPlan={onOpenPlan} />}
-        {showAuth && <AuthModal onClose={() => setShowAuth(false)} onAuthChange={async () => {
+        {showAuth && createPortal(<AuthModal onClose={() => setShowAuth(false)} onAuthChange={async () => {
           setUser(getUser());
           // Nach Login: Cloud-Favoriten laden und mit lokalen mergen
           const cloudFavs = await loadFavoritesFromCloud();
@@ -393,7 +393,7 @@ export default function Navbar({ page, onNavigate, darkMode, onToggleDark, onOpe
             localStorage.setItem('tripai_favorites', JSON.stringify(merged));
             window.dispatchEvent(new CustomEvent('favoritesCountChanged', { detail: merged.length }));
           }
-        }} />}
+        }} />, document.body)}
       </div>
     </nav>
   );
